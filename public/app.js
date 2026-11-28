@@ -18,35 +18,25 @@
       "nav.download": "Download",
       "nav.how": "How it works",
       "lang.aria": "Language",
-      "hero.eyebrow": "LAN Peer-to-Peer · MIT Open Source",
-      "hero.title": "Two computers. One mouse and keyboard.",
+      "hero.eyebrow": "Peer-to-peer over LAN · MIT License",
+      "hero.title": "Two computers.",
+      "hero.titleAccent": "One mouse and keyboard.",
       "hero.subtitle":
-        "Named after limiar — Portuguese for threshold — Limi lets your pointer cross cleanly from one screen onto another over your local network, carrying clipboard content, files, and system audio along with it.",
+        "Move your cursor from one computer to the other over your local network. Share your clipboard, files, and system audio.",
       "hero.ctaDefault": "Download Limi",
       "hero.ctaWindows": "Download for Windows",
       "hero.ctaLinux": "Download for Linux",
       "hero.ctaMac": "Download for macOS",
       "hero.ctaAll": "All platforms",
-      "hero.trust1": "No cloud accounts or relay servers",
-      "hero.trust2": "6-digit pairing & Noise XX encryption",
-      "hero.trust3": "Automatic background updates",
-      "stage.aria": "Interactive desk threshold preview",
-      "stage.focusLeft": "Controlling This computer",
-      "stage.focusRight": "Controlling Studio Laptop",
-      "stage.swap": "Cross threshold",
+      "stage.aria": "Interactive preview of control switching",
+      "stage.focusLeft": "Local control",
+      "stage.focusRight": "Remote control",
+      "stage.swap": "Switch screens",
       "stage.leftRole": "This computer",
       "stage.rightRole": "Paired computer",
-      "stage.activeCursor": "Pointer here",
-      "stage.idleCursor": "Ready at edge",
-      "stage.remoteControl": "Receiving input",
-      "stage.seam": "limiar",
-      "stage.chipInput": "Input · Ready",
-      "stage.chipClip": "Clipboard · Synced",
-      "stage.chipAudio": "Audio · Playing",
       "stage.hint":
-        "Move your cursor across the threshold line or click a screen to preview switching.",
-      "download.kicker": "Installers",
-      "download.title": "Download for every desk",
+        "Move the cursor across the gap or select either screen.",
+      "download.title": "Download Limi",
       "download.subtitle":
         "Linux, Windows, and macOS computers pair directly with each other over your local network.",
       "download.latestLabel": "Latest release",
@@ -77,8 +67,7 @@
       "download.checksumTitle": "Verify download integrity (SHA-256 checksums)",
       "download.checksumIntro":
         "Limi automatically verifies SHA-256 digests before applying in-app updates. To check a manual download yourself:",
-      "features.kicker": "Everyday workflow",
-      "features.title": "Built for calm, mixed-OS desks",
+      "features.title": "Limi features",
       "features.subtitle":
         "Keep each computer clearly arranged on your desk without switching cables, dongles, or cloud logins.",
       "features.inputTitle": "Pointer & keyboard across edges",
@@ -93,7 +82,6 @@
       "features.securityTitle": "Private & self-updating",
       "features.securityDesc":
         "Peers verify a 6-digit code once and encrypt traffic with Noise_XX_25519_ChaChaPoly_BLAKE2s. Updates download silently and apply on restart.",
-      "how.kicker": "Getting started",
       "how.title": "Pair in three steps",
       "how.step1Title": "Open Limi on both computers",
       "how.step1Desc":
@@ -104,7 +92,6 @@
       "how.step3Title": "Arrange your screens",
       "how.step3Desc":
         "Drag the remote card in My desk to match your physical monitors, then move the pointer straight across the edge.",
-      "updater.badge": "Zero-hassle updates",
       "updater.title": "Download in background, restart to apply",
       "updater.desc":
         "Limi checks this domain's signed release feed (/updates/latest.json), streams the new package in the background, verifies its SHA-256 digest, and swaps it safely when you click Restart to update.",
@@ -124,35 +111,25 @@
       "nav.download": "Baixar",
       "nav.how": "Como funciona",
       "lang.aria": "Idioma",
-      "hero.eyebrow": "LAN Peer-to-Peer · Código Aberto MIT",
-      "hero.title": "Dois computadores. Um mouse e teclado.",
+      "hero.eyebrow": "Ponto a ponto na rede local · Licença MIT",
+      "hero.title": "Dois computadores.",
+      "hero.titleAccent": "Um mouse e teclado.",
       "hero.subtitle":
-        "Com nome vindo de limiar, o Limi leva o cursor suavemente de uma tela para outra pela rede local — junto com área de transferência, arquivos e áudio do sistema.",
+        "Passe o cursor de um computador para o outro pela rede local. Compartilhe a área de transferência, arquivos e áudio do sistema.",
       "hero.ctaDefault": "Baixar Limi",
       "hero.ctaWindows": "Baixar para Windows",
       "hero.ctaLinux": "Baixar para Linux",
       "hero.ctaMac": "Baixar para macOS",
       "hero.ctaAll": "Todas as plataformas",
-      "hero.trust1": "Sem contas na nuvem nem servidores intermediários",
-      "hero.trust2": "Pareamento com 6 dígitos e criptografia Noise XX",
-      "hero.trust3": "Atualizações automáticas em segundo plano",
-      "stage.aria": "Prévia interativa do limiar entre telas",
-      "stage.focusLeft": "Controlando Este computador",
-      "stage.focusRight": "Controlando Studio Laptop",
-      "stage.swap": "Cruzar limiar",
+      "stage.aria": "Demonstração interativa da troca de controle entre telas",
+      "stage.focusLeft": "Controle local",
+      "stage.focusRight": "Controle remoto",
+      "stage.swap": "Trocar de tela",
       "stage.leftRole": "Este computador",
       "stage.rightRole": "Computador pareado",
-      "stage.activeCursor": "Cursor aqui",
-      "stage.idleCursor": "Pronto na borda",
-      "stage.remoteControl": "Recebendo entrada",
-      "stage.seam": "limiar",
-      "stage.chipInput": "Entrada · Pronta",
-      "stage.chipClip": "Área de transferência · Ativa",
-      "stage.chipAudio": "Áudio · Reproduzindo",
       "stage.hint":
-        "Mova o cursor pela linha do limiar ou clique em uma tela para testar a troca.",
-      "download.kicker": "Instaladores",
-      "download.title": "Baixe para qualquer mesa",
+        "Passe o cursor de um lado para o outro ou selecione uma tela.",
+      "download.title": "Baixe o Limi",
       "download.subtitle":
         "Computadores com Linux, Windows e macOS pareiam diretamente entre si pela mesma rede local.",
       "download.latestLabel": "Versão mais recente",
@@ -183,8 +160,7 @@
       "download.checksumTitle": "Verificar integridade do download (SHA-256)",
       "download.checksumIntro":
         "O Limi confere o hash SHA-256 automaticamente nas atualizações internas. Para conferir um download manual:",
-      "features.kicker": "Fluxo diário",
-      "features.title": "Feito para mesas com vários sistemas",
+      "features.title": "Recursos do Limi",
       "features.subtitle":
         "Organize cada computador na mesa sem trocar cabos, adaptadores ou depender de contas na nuvem.",
       "features.inputTitle": "Mouse e teclado entre bordas",
@@ -199,7 +175,6 @@
       "features.securityTitle": "Privado e com auto-atualização",
       "features.securityDesc":
         "Os computadores confirmam um código de 6 dígitos uma única vez e criptografam tudo com Noise_XX_25519_ChaChaPoly_BLAKE2s.",
-      "how.kicker": "Primeiros passos",
       "how.title": "Pareie em três passos",
       "how.step1Title": "Abra o Limi nos dois computadores",
       "how.step1Desc":
@@ -210,7 +185,6 @@
       "how.step3Title": "Organize suas telas",
       "how.step3Desc":
         "Arraste o cartão remoto em My desk para espelhar seus monitores físicos e cruze a borda com o ponteiro.",
-      "updater.badge": "Atualizações sem atrito",
       "updater.title": "Baixa em segundo plano, aplica ao reiniciar",
       "updater.desc":
         "O Limi consulta o manifesto deste domínio (/updates/latest.json), baixa o pacote em segundo plano, valida o SHA-256 e aplica a troca segura ao clicar em Restart to update.",
@@ -244,10 +218,15 @@
   }
 
   function detectOS() {
+    const { userAgent, platform, maxTouchPoints, userAgentData } = navigator;
+    const isTabletMac = platform === "MacIntel" && maxTouchPoints > 1;
+    if (userAgentData?.mobile || isTabletMac || /Android|iPhone|iPad|iPod/i.test(userAgent)) {
+      return null;
+    }
     const raw = (
-      navigator.userAgentData?.platform ||
-      navigator.platform ||
-      navigator.userAgent ||
+      userAgentData?.platform ||
+      platform ||
+      userAgent ||
       ""
     ).toLowerCase();
     if (raw.includes("mac") || raw.includes("darwin")) return "macos";
@@ -301,6 +280,7 @@
   function updateHeroCta() {
     const dict = COPY[currentLang];
     const cta = document.getElementById("hero-primary-cta");
+    const secondary = document.getElementById("hero-secondary-cta");
     const label = document.getElementById("hero-primary-label");
     const meta = document.getElementById("hero-primary-meta");
     if (!cta || !label || !meta) return;
@@ -311,6 +291,7 @@
       macos: { key: "hero.ctaMac", ext: ".dmg", platform: "macos", asset: "macos-universal" },
     };
     const info = detectedOS ? map[detectedOS] : null;
+    if (secondary) secondary.hidden = !info;
     if (info) {
       label.textContent = dict[info.key];
       meta.textContent = `(${info.ext})`;
@@ -350,24 +331,21 @@
     const leftCard = document.getElementById("screen-left");
     const rightCard = document.getElementById("screen-right");
     const focusLabel = document.getElementById("stage-focus-label");
+    const arena = document.getElementById("desk-arena");
     const pointer = document.getElementById("stage-pointer");
 
-    if (!leftCard || !rightCard || !focusLabel) return;
+    if (!leftCard || !rightCard || !focusLabel || !arena || !pointer) return;
     const isLeft = currentSide === "left";
-    leftCard.classList.toggle("is-active", isLeft);
-    rightCard.classList.toggle("is-active", !isLeft);
+    leftCard.setAttribute("aria-pressed", String(isLeft));
+    rightCard.setAttribute("aria-pressed", String(!isLeft));
+    arena.dataset.activeSide = currentSide;
+    const label = dict[isLeft ? "stage.focusLeft" : "stage.focusRight"];
+    if (focusLabel.textContent !== label) focusLabel.textContent = label;
 
-    const leftPill = leftCard.querySelector(".screen-pill");
-    const rightPill = rightCard.querySelector(".screen-pill");
-    if (leftPill && rightPill) {
-      leftPill.textContent = isLeft ? dict["stage.activeCursor"] : dict["stage.idleCursor"];
-      rightPill.textContent = isLeft ? dict["stage.remoteControl"] : dict["stage.activeCursor"];
-    }
-    focusLabel.textContent = isLeft ? dict["stage.focusLeft"] : dict["stage.focusRight"];
-
-    if (movePointer && pointer) {
-      pointer.style.left = isLeft ? "24%" : "76%";
-      pointer.style.top = "56%";
+    if (movePointer) {
+      arena.classList.remove("is-live");
+      pointer.style.removeProperty("left");
+      pointer.style.removeProperty("top");
     }
   }
 
@@ -388,28 +366,16 @@
       arena.classList.add("is-live");
       pointer.style.left = `${xPct}%`;
       pointer.style.top = `${yPct}%`;
-      updateStageSide(xPct < 50 ? "left" : "right", false);
+      const nextSide = xPct < 50 ? "left" : "right";
+      if (nextSide !== currentSide) updateStageSide(nextSide, false);
     });
 
     arena.addEventListener("pointerleave", () => {
-      arena.classList.remove("is-live");
       updateStageSide(currentSide, true);
     });
 
     leftCard.addEventListener("click", () => updateStageSide("left", true));
     rightCard.addEventListener("click", () => updateStageSide("right", true));
-    leftCard.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        updateStageSide("left", true);
-      }
-    });
-    rightCard.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        updateStageSide("right", true);
-      }
-    });
     toggleBtn.addEventListener("click", () => {
       updateStageSide(currentSide === "left" ? "right" : "left", true);
     });
@@ -420,7 +386,7 @@
     const versionEl = document.getElementById("release-version-text");
     const dateEl = document.getElementById("release-date-text");
     const linkEl = document.getElementById("release-link");
-    const heroPill = document.getElementById("hero-version-pill");
+    const heroReleaseLabel = document.getElementById("hero-release-label");
     const notesBox = document.getElementById("release-notes-box");
     const notesText = document.getElementById("release-notes-text");
 
@@ -439,8 +405,8 @@
     }
 
     if (versionEl) versionEl.textContent = `v${loadedManifest.version}`;
-    if (heroPill) {
-      heroPill.textContent = `v${loadedManifest.version} · ${dict["hero.eyebrow"]}`;
+    if (heroReleaseLabel) {
+      heroReleaseLabel.textContent = `v${loadedManifest.version} · ${dict["hero.eyebrow"]}`;
     }
 
     if (dateEl && loadedManifest.published_at) {

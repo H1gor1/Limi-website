@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Limi — Two computers. One mouse and keyboard.</title>
   <meta name="description" content="Connect computers on the same local network to share a mouse, keyboard, clipboard, files, and system audio over encrypted peer-to-peer sessions.">
   <meta name="theme-color" content="#1C3D34">
@@ -17,8 +17,8 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Limi home">
-        <img src="/assets/limi-brand.png" alt="Limi gecko mascot" width="40" height="40">
+      <a class="brand" href="#top">
+        <img src="/assets/limi-brand.png" alt="" width="40" height="40">
         <span class="brand-name">Limi</span>
       </a>
 
@@ -40,98 +40,54 @@
     <section id="top" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow-row">
-            <span class="pill pill-accent" id="hero-version-pill" data-i18n="hero.eyebrow">LAN Peer-to-Peer · MIT Open Source</span>
-          </div>
-          <h1 data-i18n="hero.title">Two computers. One mouse and keyboard.</h1>
+          <p class="hero-eyebrow" id="hero-release-label" data-i18n="hero.eyebrow">Peer-to-peer over LAN · MIT License</p>
+          <h1><span data-i18n="hero.title">Two computers.</span> <span data-i18n="hero.titleAccent">One mouse and keyboard.</span></h1>
           <p class="hero-subtitle" data-i18n="hero.subtitle">
-            Named after <em>limiar</em> — Portuguese for threshold — Limi lets your pointer cross cleanly from one screen onto another over your local network, carrying clipboard content, files, and system audio along with it.
+            Move your cursor from one computer to the other over your local network. Share your clipboard, files, and system audio.
           </p>
 
           <div class="hero-actions">
-            <a id="hero-primary-cta" class="btn btn-primary" href="/download/linux">
+            <a id="hero-primary-cta" class="btn btn-primary" href="#download">
               <span id="hero-primary-label" data-i18n="hero.ctaDefault">Download Limi</span>
               <span class="btn-meta" id="hero-primary-meta"></span>
             </a>
-            <a class="btn btn-secondary" href="#download" data-i18n="hero.ctaAll">All platforms</a>
+            <a class="btn btn-secondary" id="hero-secondary-cta" href="#download" hidden data-i18n="hero.ctaAll">All platforms</a>
           </div>
-
-          <ul class="trust-list">
-            <li data-i18n="hero.trust1">No cloud accounts or relay servers</li>
-            <li data-i18n="hero.trust2">6-digit pairing &amp; Noise XX encryption</li>
-            <li data-i18n="hero.trust3">Automatic background updates</li>
-          </ul>
         </div>
 
-        <div class="showcase-wrap">
-          <div
-            class="showcase"
-            id="threshold-stage"
-            role="region"
-            aria-label="Interactive desk threshold preview"
-            data-i18n-aria="stage.aria"
-          >
-            <svg class="showcase-rings" viewBox="0 0 360 360" aria-hidden="true">
-              <circle cx="290" cy="70" r="108" />
-              <circle cx="290" cy="70" r="144" />
-              <circle cx="290" cy="70" r="180" />
-            </svg>
-
-            <div class="showcase-top">
-              <div class="stage-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span id="stage-focus-label" aria-live="polite" data-i18n="stage.focusLeft">Controlling This computer</span>
-              </div>
-              <button type="button" class="stage-toggle-btn" id="stage-toggle-btn" data-i18n="stage.swap">
-                Cross threshold
-              </button>
+        <div class="showcase" id="threshold-stage" role="region"
+          aria-label="Interactive preview of control switching" data-i18n-aria="stage.aria">
+          <div class="showcase-top">
+            <div class="stage-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="stage-focus-label" aria-live="polite">Local control</span>
             </div>
-
-            <div class="desk-arena" id="desk-arena">
-              <div class="screen-card is-active" id="screen-left" data-side="left" tabindex="0" role="button">
-                <div class="screen-head">
-                  <span class="screen-eyebrow" data-i18n="stage.leftRole">This computer</span>
-                  <span class="screen-os">Linux · Wayland</span>
-                </div>
-                <div class="screen-title">Workstation</div>
-                <div class="screen-meta">1920 × 1080 · Local desk</div>
-                <div class="screen-pill" data-i18n="stage.activeCursor">Pointer here</div>
-              </div>
-
-              <div class="threshold-seam" aria-hidden="true">
-                <span class="seam-badge" data-i18n="stage.seam">limiar</span>
-              </div>
-
-              <div class="screen-card" id="screen-right" data-side="right" tabindex="0" role="button">
-                <div class="screen-head">
-                  <span class="screen-eyebrow" data-i18n="stage.rightRole">Paired computer</span>
-                  <span class="screen-os">Windows / macOS</span>
-                </div>
-                <div class="screen-title">Studio Laptop</div>
-                <div class="screen-meta">2560 × 1600 · Right edge</div>
-                <div class="screen-pill" data-i18n="stage.remoteControl">Receiving input</div>
-              </div>
-
-              <div class="stage-pointer" id="stage-pointer" aria-hidden="true">
-                <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-                  <path d="M2 2L17 12.5L9.8 14L6.4 21L2 2Z" fill="#E2EF97" stroke="#1C3D34" stroke-width="1.8" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </div>
-
-            <div class="showcase-bottom">
-              <div class="telemetry-chips">
-                <span class="chip" data-i18n="stage.chipInput">Input · Ready</span>
-                <span class="chip" data-i18n="stage.chipClip">Clipboard · Synced</span>
-                <span class="chip" data-i18n="stage.chipAudio">Audio · Playing</span>
-              </div>
-              <img class="stage-mascot" src="/assets/limi-brand.png" alt="Limi gecko" width="60" height="60">
-            </div>
-
-            <p class="stage-hint" data-i18n="stage.hint">
-              Move your cursor across the threshold line or click a screen to preview switching.
-            </p>
+            <button type="button" class="stage-toggle-btn" id="stage-toggle-btn" data-i18n="stage.swap">
+              Switch screens
+            </button>
           </div>
+
+          <div class="desk-arena" id="desk-arena">
+            <button type="button" class="screen-card" id="screen-left" aria-pressed="true">
+              <span class="screen-eyebrow" data-i18n="stage.leftRole">This computer</span>
+              <span class="screen-title">Linux</span>
+            </button>
+
+            <button type="button" class="screen-card" id="screen-right" aria-pressed="false">
+              <span class="screen-eyebrow" data-i18n="stage.rightRole">Paired computer</span>
+              <span class="screen-title">Windows / macOS</span>
+            </button>
+
+            <div class="stage-pointer" id="stage-pointer" aria-hidden="true">
+              <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
+                <path d="M2 2L17 12.5L9.8 14L6.4 21L2 2Z" fill="currentColor" stroke="var(--forest)" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="stage-hint" data-i18n="stage.hint">
+            Move the cursor across the gap or select either screen.
+          </p>
         </div>
       </div>
     </section>
@@ -140,8 +96,7 @@
       <div class="container">
         <div class="section-head download-head">
           <div>
-            <span class="section-kicker" data-i18n="download.kicker">Installers</span>
-            <h2 data-i18n="download.title">Download for every desk</h2>
+            <h2 data-i18n="download.title">Download Limi</h2>
             <p class="section-subtitle" data-i18n="download.subtitle">
               Linux, Windows, and macOS computers pair directly with each other over your local network.
             </p>
@@ -259,15 +214,14 @@
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker" data-i18n="features.kicker">Everyday workflow</span>
-          <h2 data-i18n="features.title">Built for calm, mixed-OS desks</h2>
+          <h2 data-i18n="features.title">Limi features</h2>
           <p class="section-subtitle" data-i18n="features.subtitle">
             Keep each computer clearly arranged on your desk without switching cables, dongles, or cloud logins.
           </p>
         </div>
 
         <div class="features-grid">
-          <article class="feature-card tone-lavender">
+          <article class="feature-card">
             <div class="feature-icon" aria-hidden="true">⇄</div>
             <h3 data-i18n="features.inputTitle">Pointer &amp; keyboard across edges</h3>
             <p data-i18n="features.inputDesc">
@@ -275,7 +229,7 @@
             </p>
           </article>
 
-          <article class="feature-card tone-soft">
+          <article class="feature-card">
             <div class="feature-icon" aria-hidden="true">❐</div>
             <h3 data-i18n="features.clipTitle">Clipboard &amp; file transfers</h3>
             <p data-i18n="features.clipDesc">
@@ -283,7 +237,7 @@
             </p>
           </article>
 
-          <article class="feature-card tone-peach">
+          <article class="feature-card">
             <div class="feature-icon" aria-hidden="true">♫</div>
             <h3 data-i18n="features.audioTitle">Remote system audio</h3>
             <p data-i18n="features.audioDesc">
@@ -291,8 +245,8 @@
             </p>
           </article>
 
-          <article class="feature-card tone-muted">
-            <div class="feature-icon" aria-hidden="true">✦</div>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⌾</div>
             <h3 data-i18n="features.securityTitle">Private &amp; self-updating</h3>
             <p data-i18n="features.securityDesc">
               Peers verify a 6-digit code once and encrypt traffic with Noise_XX_25519_ChaChaPoly_BLAKE2s. Updates download silently and apply on restart.
@@ -305,7 +259,6 @@
     <section id="how-it-works" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker" data-i18n="how.kicker">Getting started</span>
           <h2 data-i18n="how.title">Pair in three steps</h2>
         </div>
 
@@ -335,7 +288,6 @@
 
         <div class="updater-callout">
           <div class="callout-copy">
-            <span class="pill pill-accent" data-i18n="updater.badge">Zero-hassle updates</span>
             <h3 data-i18n="updater.title">Download in background, restart to apply</h3>
             <p data-i18n="updater.desc">
               Limi checks this domain's signed release feed (/updates/latest.json), streams the new package in the background, verifies its SHA-256 digest, and swaps it safely when you click Restart to update.
