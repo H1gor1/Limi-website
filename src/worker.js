@@ -1,6 +1,7 @@
 const DEFAULT_OWNER = "H1gor1";
 const DEFAULT_REPO = "Limi";
 const CACHE_TTL_SECONDS = 300;
+const MANIFEST_CACHE_KEY = "https://limi-cache.internal/updates/latest.json?v=2";
 
 const PLATFORM_MAP = {
   windows: "windows-x86_64",
@@ -74,11 +75,11 @@ async function handleManifest(request, env, ctx) {
 
   const { releasesUrl, manifestUrl } = getRepoConfig(env);
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const cacheKey = new Request(manifestUrl, { method: "GET" });
+  const cacheKey = new Request(MANIFEST_CACHE_KEY, { method: "GET" });
 
   if (cache) {
     const cached = await cache.match(cacheKey);
-    if (cached) {
+    if (cached && cached.status === 200) {
       const headers = new Headers(cached.headers);
       headers.set("Access-Control-Allow-Origin", "*");
       headers.set("X-Content-Type-Options", "nosniff");
@@ -97,8 +98,11 @@ async function handleManifest(request, env, ctx) {
         Accept: "application/json",
       },
       cf: {
-        cacheEverything: true,
-        cacheTtl: CACHE_TTL_SECONDS,
+        cacheTtlByStatus: {
+          "200-299": CACHE_TTL_SECONDS,
+          "404": 15,
+          "500-599": 0,
+        },
       },
     });
   } catch {
@@ -183,17 +187,20 @@ async function handleDownload(request, env, rawPlatform) {
   const { releasesUrl, manifestUrl } = getRepoConfig(env);
   try {
     const cache = typeof caches !== "undefined" ? caches.default : null;
-    const cacheKey = new Request(manifestUrl, { method: "GET" });
+    const cacheKey = new Request(MANIFEST_CACHE_KEY, { method: "GET" });
     let manifestResponse = cache ? await cache.match(cacheKey) : null;
-    if (!manifestResponse) {
+    if (!manifestResponse || manifestResponse.status !== 200) {
       manifestResponse = await fetch(manifestUrl, {
         headers: {
           "User-Agent": "limi-website-downloader/1.0",
           Accept: "application/json",
         },
         cf: {
-          cacheEverything: true,
-          cacheTtl: CACHE_TTL_SECONDS,
+          cacheTtlByStatus: {
+            "200-299": CACHE_TTL_SECONDS,
+            "404": 15,
+            "500-599": 0,
+          },
         },
       });
     }

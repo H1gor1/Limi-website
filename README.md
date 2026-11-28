@@ -12,7 +12,7 @@ Static bilingual website (**English** and **Portuguese**) powered by **Cloudflar
 
 1. Open the **Cloudflare Dashboard** → **Workers & Pages** → **Create** → **Import a repository** and select `H1gor1/Limi-website` (Worker name: `limi-website`).
 2. Keep the default deploy command (`npx wrangler deploy`) and leave the build command blank.
-3. Bind your custom domain under **Settings** → **Domains & Routes** (for example `limi.example.com`).
+3. Bind your custom domain under the **Domains** tab → **Add Domain** (for example `limi.example.com`).
 4. In `H1gor1/Limi` (**Settings** → **Secrets and variables** → **Actions** → **Variables**), set:
    - `LIMI_UPDATE_URL` = `https://<your-domain>/updates/latest.json`
 
