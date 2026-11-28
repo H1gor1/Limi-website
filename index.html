@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Limi — Two computers. One mouse and keyboard.</title>
+  <meta name="description" content="Connect computers on the same local network to share a mouse, keyboard, clipboard, files, and system audio over encrypted peer-to-peer sessions.">
+  <meta name="theme-color" content="#1C3D34">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Limi home">
+        <img src="/assets/limi-brand.png" alt="Limi gecko mascot" width="40" height="40">
+        <span class="brand-name">Limi</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="nav.aria">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
+        <a href="#how-it-works" data-i18n="nav.how">How it works</a>
+        <a href="https://github.com/H1gor1/Limi" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.aria">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="pill pill-accent" id="hero-version-pill" data-i18n="hero.eyebrow">LAN Peer-to-Peer · MIT Open Source</span>
+          </div>
+          <h1 data-i18n="hero.title">Two computers. One mouse and keyboard.</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Named after <em>limiar</em> — Portuguese for threshold — Limi lets your pointer cross cleanly from one screen onto another over your local network, carrying clipboard content, files, and system audio along with it.
+          </p>
+
+          <div class="hero-actions">
+            <a id="hero-primary-cta" class="btn btn-primary" href="/download/linux">
+              <span id="hero-primary-label" data-i18n="hero.ctaDefault">Download Limi</span>
+              <span class="btn-meta" id="hero-primary-meta"></span>
+            </a>
+            <a class="btn btn-secondary" href="#download" data-i18n="hero.ctaAll">All platforms</a>
+          </div>
+
+          <ul class="trust-list">
+            <li data-i18n="hero.trust1">No cloud accounts or relay servers</li>
+            <li data-i18n="hero.trust2">6-digit pairing &amp; Noise XX encryption</li>
+            <li data-i18n="hero.trust3">Automatic background updates</li>
+          </ul>
+        </div>
+
+        <div class="showcase-wrap">
+          <div
+            class="showcase"
+            id="threshold-stage"
+            role="region"
+            aria-label="Interactive desk threshold preview"
+            data-i18n-aria="stage.aria"
+          >
+            <svg class="showcase-rings" viewBox="0 0 360 360" aria-hidden="true">
+              <circle cx="290" cy="70" r="108" />
+              <circle cx="290" cy="70" r="144" />
+              <circle cx="290" cy="70" r="180" />
+            </svg>
+
+            <div class="showcase-top">
+              <div class="stage-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="stage-focus-label" aria-live="polite" data-i18n="stage.focusLeft">Controlling This computer</span>
+              </div>
+              <button type="button" class="stage-toggle-btn" id="stage-toggle-btn" data-i18n="stage.swap">
+                Cross threshold
+              </button>
+            </div>
+
+            <div class="desk-arena" id="desk-arena">
+              <div class="screen-card is-active" id="screen-left" data-side="left" tabindex="0" role="button">
+                <div class="screen-head">
+                  <span class="screen-eyebrow" data-i18n="stage.leftRole">This computer</span>
+                  <span class="screen-os">Linux · Wayland</span>
+                </div>
+                <div class="screen-title">Workstation</div>
+                <div class="screen-meta">1920 × 1080 · Local desk</div>
+                <div class="screen-pill" data-i18n="stage.activeCursor">Pointer here</div>
+              </div>
+
+              <div class="threshold-seam" aria-hidden="true">
+                <span class="seam-badge" data-i18n="stage.seam">limiar</span>
+              </div>
+
+              <div class="screen-card" id="screen-right" data-side="right" tabindex="0" role="button">
+                <div class="screen-head">
+                  <span class="screen-eyebrow" data-i18n="stage.rightRole">Paired computer</span>
+                  <span class="screen-os">Windows / macOS</span>
+                </div>
+                <div class="screen-title">Studio Laptop</div>
+                <div class="screen-meta">2560 × 1600 · Right edge</div>
+                <div class="screen-pill" data-i18n="stage.remoteControl">Receiving input</div>
+              </div>
+
+              <div class="stage-pointer" id="stage-pointer" aria-hidden="true">
+                <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
+                  <path d="M2 2L17 12.5L9.8 14L6.4 21L2 2Z" fill="#E2EF97" stroke="#1C3D34" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="showcase-bottom">
+              <div class="telemetry-chips">
+                <span class="chip" data-i18n="stage.chipInput">Input · Ready</span>
+                <span class="chip" data-i18n="stage.chipClip">Clipboard · Synced</span>
+                <span class="chip" data-i18n="stage.chipAudio">Audio · Playing</span>
+              </div>
+              <img class="stage-mascot" src="/assets/limi-brand.png" alt="Limi gecko" width="60" height="60">
+            </div>
+
+            <p class="stage-hint" data-i18n="stage.hint">
+              Move your cursor across the threshold line or click a screen to preview switching.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head download-head">
+          <div>
+            <span class="section-kicker" data-i18n="download.kicker">Installers</span>
+            <h2 data-i18n="download.title">Download for every desk</h2>
+            <p class="section-subtitle" data-i18n="download.subtitle">
+              Linux, Windows, and macOS computers pair directly with each other over your local network.
+            </p>
+          </div>
+          <div class="release-summary" id="release-summary">
+            <div class="release-version-row">
+              <span class="release-label" data-i18n="download.latestLabel">Latest release</span>
+              <strong id="release-version-text" data-i18n="download.checking">Checking releases…</strong>
+            </div>
+            <p class="release-date" id="release-date-text"></p>
+            <a class="text-link" id="release-link" href="https://github.com/H1gor1/Limi/releases" target="_blank" rel="noopener noreferrer" data-i18n="download.viewAll">
+              View all releases on GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="release-notes-box" id="release-notes-box" hidden>
+          <span class="notes-badge" data-i18n="download.notesLabel">Release notes</span>
+          <p id="release-notes-text"></p>
+        </div>
+
+        <div class="platform-grid">
+          <article class="platform-card" data-platform="windows">
+            <div class="platform-top">
+              <div>
+                <h3>Windows</h3>
+                <p class="platform-format" data-i18n="download.win.format">Installer (.exe) · x86_64</p>
+              </div>
+              <span class="system-badge" hidden data-i18n="download.yourSystem">Your system</span>
+            </div>
+            <p class="platform-desc" data-i18n="download.win.desc">
+              Per-user installer for Windows 10 &amp; 11. Installs without an administrator prompt and supports automatic background updates.
+            </p>
+            <div class="platform-actions">
+              <a class="btn btn-primary platform-btn" id="dl-windows" href="/download/windows" data-i18n="download.win.cta">
+                Download .exe
+              </a>
+              <span class="file-size" id="size-windows"></span>
+            </div>
+            <p class="platform-note" data-i18n="download.win.note">
+              Installs to %LOCALAPPDATA%\Programs\Limi. If SmartScreen prompts on first launch, choose More info → Run anyway.
+            </p>
+          </article>
+
+          <article class="platform-card" data-platform="linux">
+            <div class="platform-top">
+              <div>
+                <h3>Linux</h3>
+                <p class="platform-format" data-i18n="download.linux.format">AppImage · x86_64</p>
+              </div>
+              <span class="system-badge" hidden data-i18n="download.yourSystem">Your system</span>
+            </div>
+            <p class="platform-desc" data-i18n="download.linux.desc">
+              Portable AppImage supporting Wayland and X11, PipeWire/PulseAudio, and one-click in-app replacement on update.
+            </p>
+            <div class="platform-actions">
+              <a class="btn btn-primary platform-btn" id="dl-linux" href="/download/linux" data-i18n="download.linux.cta">
+                Download .AppImage
+              </a>
+              <span class="file-size" id="size-linux"></span>
+            </div>
+            <p class="platform-note" data-i18n="download.linux.note">
+              Make executable with chmod +x before running. Limi can prompt via pkexec when input device access is needed.
+            </p>
+          </article>
+
+          <article class="platform-card" data-platform="macos">
+            <div class="platform-top">
+              <div>
+                <h3>macOS</h3>
+                <p class="platform-format" data-i18n="download.mac.format">Disk Image (.dmg) · Universal</p>
+              </div>
+              <span class="system-badge" hidden data-i18n="download.yourSystem">Your system</span>
+            </div>
+            <p class="platform-desc" data-i18n="download.mac.desc">
+              Universal bundle for Apple Silicon and Intel Macs. Drag Limi.app to Applications; system audio requires macOS 14.2+.
+            </p>
+            <div class="platform-actions">
+              <a class="btn btn-primary platform-btn" id="dl-macos" href="/download/macos" data-i18n="download.mac.cta">
+                Download .dmg
+              </a>
+              <span class="file-size" id="size-macos"></span>
+            </div>
+            <p class="platform-note" data-i18n="download.mac.note">
+              Allow Accessibility &amp; Input Monitoring in Privacy &amp; Security. If Gatekeeper flags an unsigned build, use Open Anyway.
+            </p>
+          </article>
+        </div>
+
+        <details class="checksums-panel" id="checksums-panel">
+          <summary data-i18n="download.checksumTitle">Verify download integrity (SHA-256 checksums)</summary>
+          <div class="checksums-body">
+            <p class="checksums-intro" data-i18n="download.checksumIntro">
+              Limi automatically verifies SHA-256 digests before applying in-app updates. To check a manual download yourself:
+            </p>
+            <dl class="checksum-list" id="checksum-list">
+              <div>
+                <dt>Windows (.exe)</dt>
+                <dd><code id="sha-windows">—</code></dd>
+              </div>
+              <div>
+                <dt>Linux (.AppImage)</dt>
+                <dd><code id="sha-linux">—</code></dd>
+              </div>
+              <div>
+                <dt>macOS (.dmg)</dt>
+                <dd><code id="sha-macos">—</code></dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="features.kicker">Everyday workflow</span>
+          <h2 data-i18n="features.title">Built for calm, mixed-OS desks</h2>
+          <p class="section-subtitle" data-i18n="features.subtitle">
+            Keep each computer clearly arranged on your desk without switching cables, dongles, or cloud logins.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card tone-lavender">
+            <div class="feature-icon" aria-hidden="true">⇄</div>
+            <h3 data-i18n="features.inputTitle">Pointer &amp; keyboard across edges</h3>
+            <p data-i18n="features.inputDesc">
+              Choose push, touch, or Ctrl-hold edge switching with corner guards and multi-monitor layouts. Press Ctrl + Alt + F12 anytime to regain local control.
+            </p>
+          </article>
+
+          <article class="feature-card tone-soft">
+            <div class="feature-icon" aria-hidden="true">❐</div>
+            <h3 data-i18n="features.clipTitle">Clipboard &amp; file transfers</h3>
+            <p data-i18n="features.clipDesc">
+              Copy text or images on one computer and paste on another, or drop files straight into the Limi window with streaming checksum verification.
+            </p>
+          </article>
+
+          <article class="feature-card tone-peach">
+            <div class="feature-icon" aria-hidden="true">♫</div>
+            <h3 data-i18n="features.audioTitle">Remote system audio</h3>
+            <p data-i18n="features.audioDesc">
+              Route audio from a paired Windows, Linux, or macOS machine directly to your headphones with per-peer toggles and local volume control.
+            </p>
+          </article>
+
+          <article class="feature-card tone-muted">
+            <div class="feature-icon" aria-hidden="true">✦</div>
+            <h3 data-i18n="features.securityTitle">Private &amp; self-updating</h3>
+            <p data-i18n="features.securityDesc">
+              Peers verify a 6-digit code once and encrypt traffic with Noise_XX_25519_ChaChaPoly_BLAKE2s. Updates download silently and apply on restart.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="how.kicker">Getting started</span>
+          <h2 data-i18n="how.title">Pair in three steps</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="how.step1Title">Open Limi on both computers</h3>
+            <p data-i18n="how.step1Desc">
+              Connect both machines to the same Wi-Fi or wired network and click Add computer on each one (mDNS discovery or manual IP:port).
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="how.step2Title">Confirm the six-digit code</h3>
+            <p data-i18n="how.step2Desc">
+              Check that the code matches on both screens to trust the device keys and establish an encrypted peer session.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="how.step3Title">Arrange your screens</h3>
+            <p data-i18n="how.step3Desc">
+              Drag the remote card in My desk to match your physical monitors, then move the pointer straight across the edge.
+            </p>
+          </div>
+        </div>
+
+        <div class="updater-callout">
+          <div class="callout-copy">
+            <span class="pill pill-accent" data-i18n="updater.badge">Zero-hassle updates</span>
+            <h3 data-i18n="updater.title">Download in background, restart to apply</h3>
+            <p data-i18n="updater.desc">
+              Limi checks this domain's signed release feed (/updates/latest.json), streams the new package in the background, verifies its SHA-256 digest, and swaps it safely when you click Restart to update.
+            </p>
+          </div>
+          <div class="callout-meta">
+            <div class="endpoint-box">
+              <span class="endpoint-label" data-i18n="updater.feedLabel">Update feed endpoint</span>
+              <code id="update-endpoint-url">/updates/latest.json</code>
+            </div>
+            <a class="btn btn-secondary" href="/updates/latest.json" data-i18n="updater.inspectFeed">Inspect JSON feed</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/limi-brand.png" alt="Limi gecko" width="28" height="28">
+        <div>
+          <strong>Limi</strong>
+          <span data-i18n="footer.license">MIT License · Open-source desktop utility</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/H1gor1/Limi" target="_blank" rel="noopener noreferrer" data-i18n="footer.appRepo">App source (GitHub)</a>
+        <a href="https://github.com/H1gor1/Limi/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">Releases</a>
+        <a href="https://github.com/H1gor1/Limi-website" target="_blank" rel="noopener noreferrer" data-i18n="footer.webRepo">Website repo</a>
+        <a href="/updates/latest.json" data-i18n="footer.feed">Update feed</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
