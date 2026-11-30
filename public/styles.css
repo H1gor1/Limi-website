@@ -69,7 +69,7 @@ a {
   touch-action: manipulation;
 }
 
-:where(button, summary, .btn, .main-nav a, .brand) {
+:where(button, summary, .btn, .main-nav a, .brand, .lang-btn) {
   user-select: none;
 }
 
@@ -167,6 +167,8 @@ a {
 }
 
 .lang-btn {
+  display: grid;
+  place-items: center;
   width: var(--control-height);
   height: var(--control-height);
   border: 0;
@@ -174,10 +176,11 @@ a {
   background: transparent;
   color: var(--ink-muted);
   font: 700 14px var(--font-ui);
+  text-decoration: none;
   cursor: pointer;
 }
 
-.lang-btn[aria-pressed="true"] {
+.lang-btn[aria-current="page"] {
   background: var(--ink);
   color: var(--surface);
 }
@@ -655,7 +658,8 @@ code {
   overflow-wrap: anywhere;
 }
 
-#features {
+#features,
+#faq {
   background: var(--surface-muted);
 }
 
@@ -691,11 +695,17 @@ code {
 }
 
 .feature-card p,
+.faq-item p,
 .step-card p,
 .callout-copy p {
   margin: 0;
   color: var(--ink-muted);
   overflow-wrap: anywhere;
+}
+
+.faq-item {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
 }
 
 .steps-grid {
@@ -804,7 +814,7 @@ code {
 
   .btn-secondary:hover,
   .platform-card:not(.is-detected) .platform-btn:hover,
-  .lang-btn[aria-pressed="false"]:hover {
+  .lang-btn:not([aria-current]):hover {
     background: var(--surface-muted);
     color: var(--ink);
   }

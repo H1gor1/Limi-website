@@ -1,0 +1,22 @@
+# Limi
+
+> Limi is a free, open-source desktop app that shares one mouse and keyboard across Linux, Windows, and macOS computers on the same local network. It also syncs clipboard text and images, transfers files, and streams remote system audio.
+
+Limi works peer-to-peer over Wi-Fi or Ethernet. Pair computers by confirming a six-digit code, then arrange the screens and move the pointer across an edge. Sessions are encrypted with Noise XX. Local sharing works without a cloud account, relay, or internet connection.
+
+Linux supports Wayland and X11. On macOS, mouse and keyboard sharing requires Accessibility and Input Monitoring permissions. Capturing system audio on macOS requires version 14.2 or newer. Limi is licensed under MIT.
+
+Em português, o Limi permite usar o mesmo mouse e teclado em computadores Windows, Linux e macOS na rede local, além de compartilhar a área de transferência, arquivos e áudio do sistema.
+
+## Website and downloads
+
+- [Limi in English](https://limi.higorlino.dev/): Overview, interactive demo, downloads, and pairing guide.
+- [Limi em português](https://limi.higorlino.dev/pt/): Recursos, download, instruções de pareamento e perguntas frequentes.
+- [Official installers](https://limi.higorlino.dev/#download): Windows x86-64 EXE, Linux x86-64 AppImage, and universal macOS DMG.
+- [GitHub releases](https://github.com/H1gor1/Limi/releases): Release notes and official release assets.
+- [Update manifest](https://limi.higorlino.dev/updates/latest.json): Latest version, installer URLs, and SHA-256 digests.
+
+## Documentation and source
+
+- [Limi README](https://raw.githubusercontent.com/H1gor1/Limi/HEAD/README.md): Platform support, requirements, setup, and usage.
+- [Source repository](https://github.com/H1gor1/Limi): Source code, issue tracker, and license.

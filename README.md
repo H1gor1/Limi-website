@@ -21,3 +21,14 @@ Static bilingual website (**English** and **Portuguese**) powered by **Cloudflar
 ```sh
 npx wrangler dev
 ```
+
+## Localized pages and sharing previews
+
+The English page is at `/` and the Brazilian Portuguese page is at `/pt/`. Edit the page structure in `public/index.html`, the copy in `public/copy.mjs`, and the page metadata in `scripts/build-site.mjs`. After editing, regenerate and commit the static pages and sitemap:
+
+```sh
+node scripts/build-site.mjs
+node scripts/build-site.mjs --check
+```
+
+The social images in `public/assets/social-en.jpg` and `public/assets/social-pt.jpg` come from the 1200 × 630 template at `scripts/social-card.html`. Serve the repository root locally and capture that page with `?lang=en` or `?lang=pt` to update them. The public crawler entry points are `/robots.txt`, `/sitemap.xml`, and `/llms.txt`.
